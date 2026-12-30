@@ -13,12 +13,6 @@ export const createLoanRequest = async ({ groupId, memberId, amount, months, pur
   const group = await Group.findById(groupId);
   if (!group) throw new Error('Group not found');
 
-  // Business rule: max 1 active loan per member
-  const activeLoans = await Loan.countDocuments({ groupId, memberId, status: 'ACTIVE' });
-  if (activeLoans >= group.maxActiveLoansPerMember) {
-    throw new Error('You already have an active loan.');
-  }
-
   const calculation = calculateLoanSchedule({
     principal: amount,
     months,
